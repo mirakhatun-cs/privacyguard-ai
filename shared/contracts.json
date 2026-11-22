@@ -1,0 +1,54 @@
+
+{
+  "schema_version": "1.0.0",
+  "user_policy": {
+    "protection_level": "balanced",
+    "cloud_processing_allowed": false,
+    "permission_preferences": {
+      "camera": "allow_when_necessary",
+      "microphone": "allow_when_necessary",
+      "location": "always_deny",
+      "contacts": "always_deny",
+      "health_data": "ask_first",
+      "storage": "ask_first",
+      "notifications": "allow_when_necessary"
+    }
+  },
+  "app_identity": {
+    "app_name": "",
+    "package_id": "",
+    "developer": "",
+    "version": null,
+    "store_url": ""
+  },
+  "evidence": {
+    "permissions": [],
+    "trackers": [],
+    "security_flags": [],
+    "privacy_disclosures": [],
+    "sources": [],
+    "missing_information": []
+  },
+  "agent_decision": {
+    "permission": "",
+    "decision": "REVIEW",
+    "reason": "",
+    "evidence_ids": [],
+    "confidence": "unknown",
+    "requires_user_approval": true
+  },
+  "security_audit": {
+    "tool_name": "",
+    "authorized": false,
+    "reason": "",
+    "timestamp": ""
+  },
+  "inference": {
+    "processing_mode": "unknown",
+    "cloud_fallback_used": false
+  },
+  "enforcement": {
+    "mode": "recommendation",
+    "executed": false
+  }
+}
