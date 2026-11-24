@@ -1,0 +1,21 @@
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Node.js
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local development files
+.vscode/
+*.log
