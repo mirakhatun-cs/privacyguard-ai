@@ -1,0 +1,388 @@
+{
+  "scanner": {
+    "name": "privacyguard-apk-static",
+    "version": "0.1",
+    "signature_table_size": 26
+  },
+  "scanned_at": "2026-11-26T22:10:55+00:00",
+  "input": {
+    "file_name": "BetterHelp_-_Therapy_3_04_APKPure.xapk",
+    "sha256": "59935edb4bcb3971291d42cadf91db07445b274a5819fa76ccdb2bdb92190bb5",
+    "origin": "APKPure mirror (third-party; user-supplied)",
+    "base_apk_sha256": "6479142b721e248be343b4862f3c08cf8576a5a776d663b16f7452651a2b6974",
+    "split_count": 19
+  },
+  "package_name": "com.betterhelp",
+  "version_name": "3.04",
+  "version_code": 304,
+  "min_sdk": 24,
+  "target_sdk": 35,
+  "signing": {
+    "schemes": [
+      "v2",
+      "v3"
+    ],
+    "certs": [
+      {
+        "scheme": "v2",
+        "subject": "O=BetterHelp,C=US",
+        "issuer": "O=BetterHelp,C=US",
+        "sha256": "df202ee78036d8345b03aa1dbe6f4deeede96518c6f43906f8ae92359405ce8d",
+        "not_before": "2014-11-13T02:21:07+00:00",
+        "not_after": "2039-11-07T02:21:07+00:00"
+      }
+    ]
+  },
+  "uses_permission": [
+    {
+      "name": "android.permission.INTERNET",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.ACCESS_NETWORK_STATE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.GET_ACCOUNTS",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.POST_NOTIFICATIONS",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.WAKE_LOCK",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.ACCESS_WIFI_STATE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.READ_PHONE_STATE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "com.google.android.c2dm.permission.RECEIVE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "com.betterhelp.permission.C2D_MESSAGE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.CAMERA",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.RECORD_AUDIO",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.MODIFY_AUDIO_SETTINGS",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.BLUETOOTH_CONNECT",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.BLUETOOTH",
+      "maxSdkVersion": 30
+    },
+    {
+      "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.FOREGROUND_SERVICE",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.BLUETOOTH_ADMIN",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.BLUETOOTH_SCAN",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.BROADCAST_STICKY",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.SYSTEM_ALERT_WINDOW",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "android.permission.ACCESS_ADSERVICES_AD_ID",
+      "maxSdkVersion": null
+    },
+    {
+      "name": "com.betterhelp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "maxSdkVersion": null
+    }
+  ],
+  "declared_permission": [
+    "com.betterhelp.permission.C2D_MESSAGE",
+    "com.betterhelp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "sdk_detections": [
+    {
+      "name": "AppsFlyer",
+      "category": "attribution and analytics",
+      "tracker_like": true,
+      "matched_prefixes": [
+        "com.appsflyer."
+      ],
+      "matched_class_count": 312,
+      "example_classes": [
+        "com.appsflyer.AFInAppEventParameterName",
+        "com.appsflyer.AFInAppEventType",
+        "com.appsflyer.AFKeystoreWrapper"
+      ]
+    },
+    {
+      "name": "Google Firebase Analytics",
+      "category": "analytics",
+      "tracker_like": true,
+      "matched_prefixes": [
+        "com.google.firebase.analytics.",
+        "com.google.android.gms.measurement."
+      ],
+      "matched_class_count": 374,
+      "example_classes": [
+        "com.google.android.gms.measurement.AppMeasurement",
+        "com.google.android.gms.measurement.AppMeasurement$ConditionalUserProperty",
+        "com.google.android.gms.measurement.AppMeasurement$a"
+      ]
+    },
+    {
+      "name": "Google Firebase Crashlytics",
+      "category": "crash reporting",
+      "tracker_like": true,
+      "matched_prefixes": [
+        "com.google.firebase.crashlytics."
+      ],
+      "matched_class_count": 8,
+      "example_classes": [
+        "com.google.firebase.crashlytics.CrashlyticsRegistrar",
+        "com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar",
+        "com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar$a"
+      ]
+    },
+    {
+      "name": "Google Firebase Performance Monitoring",
+      "category": "performance analytics",
+      "tracker_like": true,
+      "matched_prefixes": [
+        "com.google.firebase.perf."
+      ],
+      "matched_class_count": 69,
+      "example_classes": [
+        "com.google.firebase.perf.FirebasePerfKtxRegistrar",
+        "com.google.firebase.perf.FirebasePerfRegistrar",
+        "com.google.firebase.perf.application.a"
+      ]
+    },
+    {
+      "name": "Iterable",
+      "category": "marketing messaging",
+      "tracker_like": true,
+      "matched_prefixes": [
+        "com.iterable."
+      ],
+      "matched_class_count": 110,
+      "example_classes": [
+        "com.iterable.iterableapi.A",
+        "com.iterable.iterableapi.A$a",
+        "com.iterable.iterableapi.B"
+      ]
+    },
+    {
+      "name": "Google Play Install Referrer",
+      "category": "install attribution",
+      "tracker_like": true,
+      "matched_prefixes": [
+        "com.android.installreferrer."
+      ],
+      "matched_class_count": 12,
+      "example_classes": [
+        "com.android.installreferrer.R",
+        "com.android.installreferrer.api.InstallReferrerClient",
+        "com.android.installreferrer.api.InstallReferrerClient$Builder"
+      ]
+    },
+    {
+      "name": "Google Firebase Remote Config / A/B Testing",
+      "category": "configuration and experiments",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "com.google.firebase.remoteconfig.",
+        "com.google.firebase.abt."
+      ],
+      "matched_class_count": 47,
+      "example_classes": [
+        "com.google.firebase.abt.component.AbtRegistrar",
+        "com.google.firebase.abt.component.a",
+        "com.google.firebase.remoteconfig.FirebaseRemoteConfigKtxRegistrar"
+      ]
+    },
+    {
+      "name": "Google Firebase Cloud Messaging",
+      "category": "push notifications",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "com.google.firebase.messaging."
+      ],
+      "matched_class_count": 86,
+      "example_classes": [
+        "com.google.firebase.messaging.A",
+        "com.google.firebase.messaging.B",
+        "com.google.firebase.messaging.C"
+      ]
+    },
+    {
+      "name": "Google Sign-In",
+      "category": "authentication",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "com.google.android.gms.auth."
+      ],
+      "matched_class_count": 15,
+      "example_classes": [
+        "com.google.android.gms.auth.api.signin.GoogleSignInAccount",
+        "com.google.android.gms.auth.api.signin.GoogleSignInOptions",
+        "com.google.android.gms.auth.api.signin.GoogleSignInOptions$a"
+      ]
+    },
+    {
+      "name": "Google Pay (Wallet)",
+      "category": "payments",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "com.google.android.gms.wallet."
+      ],
+      "matched_class_count": 7,
+      "example_classes": [
+        "com.google.android.gms.wallet.FullWallet",
+        "com.google.android.gms.wallet.MaskedWallet",
+        "com.google.android.gms.wallet.a"
+      ]
+    },
+    {
+      "name": "Stripe",
+      "category": "payments",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "com.stripe.android."
+      ],
+      "matched_class_count": 1273,
+      "example_classes": [
+        "com.stripe.android.financialconnections.FinancialConnectionsSheetActivity",
+        "com.stripe.android.financialconnections.FinancialConnectionsSheetActivity$a",
+        "com.stripe.android.financialconnections.FinancialConnectionsSheetActivity$b"
+      ]
+    },
+    {
+      "name": "Zoom Video SDK",
+      "category": "video calling",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "us.zoom.",
+        "com.zipow."
+      ],
+      "matched_class_count": 528,
+      "example_classes": [
+        "com.zipow.cmmlib.AppContext",
+        "com.zipow.cmmlib.AppContext$AppContextImpl",
+        "com.zipow.cmmlib.AppContext$AppContextImpl$1"
+      ]
+    },
+    {
+      "name": "Vonage Video (OpenTok)",
+      "category": "video calling",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "com.opentok.",
+        "com.vonage."
+      ],
+      "matched_class_count": 830,
+      "example_classes": [
+        "com.opentok.android.A",
+        "com.opentok.android.A0",
+        "com.opentok.android.AudioData"
+      ]
+    },
+    {
+      "name": "Twilio Voice",
+      "category": "voice calling",
+      "tracker_like": false,
+      "matched_prefixes": [
+        "com.twilio."
+      ],
+      "matched_class_count": 208,
+      "example_classes": [
+        "com.twilio.audioswitch.AudioDevice",
+        "com.twilio.audioswitch.AudioDevice$BluetoothHeadset",
+        "com.twilio.audioswitch.AudioDevice$Earpiece"
+      ]
+    }
+  ],
+  "manifest_config": [
+    "firebase_analytics_collection_enabled=false (manifest default; the app can change it at runtime)",
+    "com.facebook.sdk.ApplicationId is declared (value not recorded); no com.facebook classes were found in the DEX files",
+    "com.android.stamp.source=https://play.google.com/store (source stamp present; its signature was not verified)"
+  ],
+  "native_libraries": [
+    "libc++_shared.so",
+    "libcares.so",
+    "libcmmlib.so",
+    "libcptshare.so",
+    "libcrypto_sb.so",
+    "libmcm.so",
+    "libmcm_neon.so",
+    "libnydus.so",
+    "libopentok.so",
+    "libprotoc.so",
+    "libsodium.so",
+    "libssb_sdk.so",
+    "libssl_sb.so",
+    "libtwilio_voice_android_so.so",
+    "libviper.so",
+    "libviper_neon.so",
+    "libzBridge.so",
+    "libzData.so",
+    "libzReflection.so",
+    "libzSdkCoreWrap.so",
+    "libzVideoApp.so",
+    "libzWebService.so",
+    "libzlib.so",
+    "libzlt.so",
+    "libzmNotiEcies.so",
+    "libzoom_tp.so",
+    "libzoom_util.so",
+    "libzoombase_crypto_shared.so"
+  ],
+  "class_count": 22191,
+  "obfuscation": {
+    "short_name_class_share": 0.808,
+    "note": "Renamed (obfuscated) code can hide SDKs; no match does not prove absence."
+  }
+}
