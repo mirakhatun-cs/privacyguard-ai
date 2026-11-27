@@ -1,4 +1,5 @@
-
+from agent.evidence_validator import load_manifest_findings
+from agent.scan_adapter import PERMISSION_MAP
 from agent.decision_engine import DecisionEngine, PermissionEvidence
 from security.gateway import SecureAgentGateway, ToolRequest
 from security.audit import AuditLogger
@@ -47,6 +48,65 @@ class PrivacyGuardOrchestrator:
             app_name=app_name,
             permissions=evidence,
         )
+
+    def evaluate_scan_report(
+        self,
+        report_path,
+        expected_package,
+    ):
+        """Evaluate manifest observations without assuming necessity."""
+
+        findings = load_manifest_findings(
+            report_path,
+            expected_package,
+        )
+
+        evidence = []
+        observations = []
+        seen = set()
+
+        for finding in findings:
+            android_name = finding.permission
+            short_name = android_name.rsplit(".", 1)[-1]
+
+            policy_name = PERMISSION_MAP.get(
+                short_name,
+                short_name.lower(),
+            )
+
+            observations.append({
+                "android_permission": android_name,
+                "policy_category": policy_name,
+                "evidence_id": finding.evidence_id,
+                "observed_in_report": True,
+                "purpose_verified": False,
+            })
+
+            if policy_name in seen:
+                continue
+
+            seen.add(policy_name)
+
+            evidence.append(
+                PermissionEvidence(
+                    permission=policy_name,
+                    justified=None,
+                    evidence_ids=[finding.evidence_id],
+                    verified=False,
+                )
+            )
+
+        result = self.evaluate_app(
+            expected_package,
+            evidence,
+        )
+
+        result["package_name"] = expected_package
+        result["manifest_observations"] = observations
+        result["evidence_source"] = "local_static_scan_report"
+        result["scan_authenticity_verified"] = False
+
+        return result
 
 
 if __name__ == "__main__":
