@@ -380,7 +380,7 @@ export default function App() {
       } else {
         setBanner({
           type: "warning",
-          title: `${actionLabel} (${permission}) — Not Persisted to Backend`,
+          title: `${actionLabel} (${permission}) — Recorded in Backend Audit Log`,
           message: `${res.reason} No Android OS permissions were blocked or changed.`,
         });
       }
