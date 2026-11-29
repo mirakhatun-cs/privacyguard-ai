@@ -335,9 +335,9 @@ There are several directions I would like to explore:
 
 ## Demo and license
 
-A public demo video and hosted application link will be added when available.
+Demo video: [Watch PrivacyGuard AI on YouTube](https://youtu.be/tD9Bc_scSiA)
 
-The local installation instructions above describe how to run the current prototype.
+Source code: https://github.com/mirakhatun-cs/privacyguard-ai
 
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
