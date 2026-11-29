@@ -21,3 +21,12 @@ venv/
 *.log
 # Generated security audit logs
 data/audit_events.jsonl
+# Generated evidence snapshots
+backend/data/snapshots/
+
+# Temporary test environment
+.venv-test/
+
+# Local Android application packages
+*.apk
+*.xapk
