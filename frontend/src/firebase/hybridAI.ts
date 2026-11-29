@@ -1,4 +1,4 @@
-﻿import { initializeApp } from "firebase/app";
+import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import {
   getAI,
@@ -16,19 +16,37 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-if (import.meta.env.DEV) {
-  (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: boolean | string }).FIREBASE_APPCHECK_DEBUG_TOKEN =
-    import.meta.env.VITE_APPCHECK_DEBUG_TOKEN || true;
+const isLocalDevHost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1");
+
+if (
+  import.meta.env.DEV &&
+  import.meta.env.MODE !== "production" &&
+  isLocalDevHost &&
+  import.meta.env.VITE_APPCHECK_DEBUG_TOKEN
+) {
+  (
+    self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string }
+  ).FIREBASE_APPCHECK_DEBUG_TOKEN = import.meta.env.VITE_APPCHECK_DEBUG_TOKEN;
+}
+
+const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+if (!recaptchaSiteKey && !import.meta.env.DEV) {
+  throw new Error(
+    "Missing VITE_RECAPTCHA_SITE_KEY in production environment. App Check cannot initialize."
+  );
 }
 
 const app = initializeApp(firebaseConfig);
 
-initializeAppCheck(app, {
-  provider: new ReCaptchaV3Provider(
-    import.meta.env.VITE_RECAPTCHA_SITE_KEY || "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
-  ),
-  isTokenAutoRefreshEnabled: true,
-});
+if (recaptchaSiteKey) {
+  initializeAppCheck(app, {
+    provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+    isTokenAutoRefreshEnabled: true,
+  });
+}
 
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 
@@ -40,11 +58,63 @@ const hybridAuthorizedModel = getGenerativeModel(ai, {
   mode: InferenceMode.PREFER_ON_DEVICE,
 });
 
+export type NormalizedSdkSource = "ON_DEVICE" | "IN_CLOUD" | "UNKNOWN";
+
 export interface HybridInferenceResult {
   text: string;
-  inferenceSource: "ON_DEVICE" | "IN_CLOUD" | "UNKNOWN";
+  inferenceSource: NormalizedSdkSource;
+  requestedMode: "ONLY_ON_DEVICE" | "PREFER_ON_DEVICE";
+  sdkReportedSource: NormalizedSdkSource;
+  actualInferenceSource:
+    | "unverified_on_device_sdk_report"
+    | "in_cloud_sdk_report"
+    | "unknown";
+  inferenceSourceVerified: boolean;
+  verificationNote: string;
   cloudAuthorized: boolean;
   latencyMs: number;
+}
+
+function normalizeInferenceSource(rawSource: unknown): {
+  inferenceSource: NormalizedSdkSource;
+  sdkReportedSource: NormalizedSdkSource;
+  actualInferenceSource: HybridInferenceResult["actualInferenceSource"];
+  inferenceSourceVerified: boolean;
+  verificationNote: string;
+} {
+  const normalized =
+    typeof rawSource === "string" ? rawSource.trim().toUpperCase() : "";
+
+  if (normalized === "ON_DEVICE") {
+    return {
+      inferenceSource: "ON_DEVICE",
+      sdkReportedSource: "ON_DEVICE",
+      actualInferenceSource: "unverified_on_device_sdk_report",
+      inferenceSourceVerified: false,
+      verificationNote:
+        "Firebase AI SDK reported inferenceSource='on_device', but browser runtime cannot cryptographically attest hardware-local execution.",
+    };
+  }
+
+  if (normalized === "IN_CLOUD") {
+    return {
+      inferenceSource: "IN_CLOUD",
+      sdkReportedSource: "IN_CLOUD",
+      actualInferenceSource: "in_cloud_sdk_report",
+      inferenceSourceVerified: false,
+      verificationNote:
+        "Firebase AI SDK reported inferenceSource='in_cloud' (cloud fallback used).",
+    };
+  }
+
+  return {
+    inferenceSource: "UNKNOWN",
+    sdkReportedSource: "UNKNOWN",
+    actualInferenceSource: "unknown",
+    inferenceSourceVerified: false,
+    verificationNote:
+      "Firebase AI response did not expose a verifiable inferenceSource attribute.",
+  };
 }
 
 export async function runStrictLocalInference(
@@ -55,12 +125,15 @@ export async function runStrictLocalInference(
   const latencyMs = Math.round(performance.now() - start);
   const response = result.response as unknown as {
     text: () => string;
-    inferenceSource?: "ON_DEVICE" | "IN_CLOUD";
+    inferenceSource?: string;
   };
+
+  const sourceMeta = normalizeInferenceSource(response.inferenceSource);
 
   return {
     text: response.text(),
-    inferenceSource: response.inferenceSource ?? "ON_DEVICE",
+    requestedMode: "ONLY_ON_DEVICE",
+    ...sourceMeta,
     cloudAuthorized: false,
     latencyMs,
   };
@@ -79,12 +152,15 @@ export async function runAuthorizedHybridInference(
   const latencyMs = Math.round(performance.now() - start);
   const response = result.response as unknown as {
     text: () => string;
-    inferenceSource?: "ON_DEVICE" | "IN_CLOUD";
+    inferenceSource?: string;
   };
+
+  const sourceMeta = normalizeInferenceSource(response.inferenceSource);
 
   return {
     text: response.text(),
-    inferenceSource: response.inferenceSource ?? "UNKNOWN",
+    requestedMode: "PREFER_ON_DEVICE",
+    ...sourceMeta,
     cloudAuthorized: true,
     latencyMs,
   };

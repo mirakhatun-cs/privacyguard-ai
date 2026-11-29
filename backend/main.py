@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from agent.policy_engine import PolicyEngine, DEFAULT_POLICY
+from backend.discovery.routes import router as discovery_router
+from agent.orchestrator import PrivacyGuardOrchestrator
 
 app = FastAPI(title="PrivacyGuard AI Policy & Hybrid Engine")
 
@@ -13,6 +15,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(discovery_router)
 
 class PermissionRequest(BaseModel):
     app_name: str
@@ -49,3 +53,30 @@ def evaluate_app_permissions(req: PermissionRequest):
         "protection_level": policy.get("protection_level", "balanced"),
         "decisions": results,
     }
+
+
+
+class ScanAssessmentRequest(BaseModel):
+    package_id: str
+    user_policy: Optional[Dict[str, Any]] = None
+
+
+@app.post("/api/assess-scan")
+def assess_scan(req: ScanAssessmentRequest):
+    if req.package_id != "com.betterhelp":
+        from fastapi import HTTPException
+        raise HTTPException(
+            status_code=400,
+            detail="Only the BetterHelp scan is available in this demo",
+        )
+
+    agent = PrivacyGuardOrchestrator(
+        user_policy=req.user_policy
+    )
+
+    result = agent.evaluate_scan_report(
+        "backend/data/apk_scans/com.betterhelp.json",
+        req.package_id,
+    )
+
+    return result
