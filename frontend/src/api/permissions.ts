@@ -110,19 +110,22 @@ export interface ResolvePermissionRequest {
   user_confirmed_permanent: boolean;
 }
 
+
 export interface ResolvePermissionResponse {
-  status: "recorded" | "pending_backend";
+  status: "recorded";
   app_id: string;
   permission: string;
   action: ApprovalAction;
-  updated_decision: "ALLOW" | "DENY" | "REVIEW";
+  updated_decision: "ALLOW" | "DENY";
   policy_persisted: boolean;
+  persistence_scope: "audit_only";
   android_os_enforced: boolean;
-  enforcement_mode: "advisory_recommendation" | "os_enforced";
+  enforcement_mode: "recommendation";
   reason: string;
   audit_event_id: string;
   timestamp: string;
 }
+
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -182,31 +185,20 @@ export async function assessScan(
   return (await response.json()) as AssessScanResponse;
 }
 
+
 export async function resolvePermissionReview(
   payload: ResolvePermissionRequest
 ): Promise<ResolvePermissionResponse> {
   const response = await fetch(`${API_BASE_URL}/api/permissions/resolve`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-
-  if (response.status === 404 || response.status === 405) {
-    return {
-      status: "pending_backend",
+    body: JSON.stringify({
       app_id: payload.app_id,
       permission: payload.permission,
       action: payload.action,
-      updated_decision: payload.action === "deny" ? "DENY" : "ALLOW",
-      policy_persisted: false,
-      android_os_enforced: false,
-      enforcement_mode: "advisory_recommendation",
-      reason:
-        "Session-only UI selection recorded. Backend persistence endpoint (/api/permissions/resolve) is not active yet, so this choice is NOT saved across reloads.",
-      audit_event_id: `session-unpersisted-${Date.now()}`,
-      timestamp: new Date().toISOString(),
-    };
-  }
+      evidence_ids: payload.evidence_ids,
+    }),
+  });
 
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
@@ -219,3 +211,5 @@ export async function resolvePermissionReview(
 
   return (await response.json()) as ResolvePermissionResponse;
 }
+
+  

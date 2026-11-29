@@ -349,7 +349,7 @@ export default function App() {
                 ...row,
                 decision: res.updated_decision,
                 reason: res.reason,
-                requires_user_approval: res.updated_decision === "REVIEW",
+                requires_user_approval: false,
                 android_os_enforced: res.android_os_enforced,
                 enforcement_mode: res.enforcement_mode,
                 resolutionMeta: {

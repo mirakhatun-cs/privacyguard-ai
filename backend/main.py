@@ -5,6 +5,8 @@ from typing import List, Optional, Dict, Any
 from agent.policy_engine import PolicyEngine, DEFAULT_POLICY
 from backend.discovery.routes import router as discovery_router
 from agent.orchestrator import PrivacyGuardOrchestrator
+from fastapi import HTTPException
+from typing import Literal
 
 app = FastAPI(title="PrivacyGuard AI Policy & Hybrid Engine")
 
@@ -80,3 +82,88 @@ def assess_scan(req: ScanAssessmentRequest):
     )
 
     return result
+
+class PermissionResolutionRequest(BaseModel):
+    app_id: Literal["com.betterhelp"]
+    permission: str
+    action: Literal["approve_once", "always_allow", "deny"]
+    evidence_ids: List[str]
+
+
+@app.post("/api/permissions/resolve")
+def resolve_permission(req: PermissionResolutionRequest):
+    # Permanent preferences require a separate persistence layer.
+    if req.action == "always_allow":
+        raise HTTPException(
+            status_code=409,
+            detail="Permanent permission preferences are not implemented yet.",
+        )
+
+    agent = PrivacyGuardOrchestrator()
+
+    assessment = agent.evaluate_scan_report(
+        "backend/data/apk_scans/com.betterhelp.json",
+        req.app_id,
+    )
+
+    # Only allow actions on actual REVIEW decisions.
+    decision = next(
+        (
+            item for item in assessment["decisions"]
+            if item["permission"] == req.permission
+        ),
+        None,
+    )
+
+    if decision is None or decision["decision"] != "REVIEW":
+        raise HTTPException(
+            status_code=400,
+            detail="Permission is not eligible for REVIEW resolution.",
+        )
+
+    # Verify evidence IDs against the actual scanned manifest.
+    observations = assessment["manifest_observations"]
+    expected_ids = [
+        item["evidence_id"]
+        for item in observations
+        if item["policy_category"] == req.permission
+    ]
+
+    if (
+        not req.evidence_ids
+        or len(req.evidence_ids) != len(set(req.evidence_ids))
+        or set(req.evidence_ids) != set(expected_ids)
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Evidence IDs do not match the scan report.",
+        )
+
+    event = agent.audit.record_permission_resolution(
+        app_id=req.app_id,
+        permission=req.permission,
+        action=req.action,
+        evidence_ids=req.evidence_ids,
+        policy_persisted=False,
+    )
+
+    return {
+        "status": "recorded",
+        "app_id": req.app_id,
+        "permission": req.permission,
+        "action": req.action,
+        "updated_decision": (
+            "DENY" if req.action == "deny" else "ALLOW"
+        ),
+        "policy_persisted": False,
+        "persistence_scope": "audit_only",
+        "android_os_enforced": False,
+        "enforcement_mode": "recommendation",
+        "reason": (
+            "User choice recorded in the backend audit log. "
+            "This does not modify Android permissions or "
+            "save a permanent privacy preference."
+        ),
+        "audit_event_id": event["event_id"],
+        "timestamp": event["timestamp"],
+    }
