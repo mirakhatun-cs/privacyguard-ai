@@ -111,8 +111,7 @@ function enforceGroundedBriefing(
     .map((o) => o.android_permission.replace("android.permission.", ""))
     .join(", ");
 
-  const groundedReplacement = `The static APK manifest report for ${appDisplayName} (${scan.package_name}) declares ${scan.decisions.length} permissions (including ${keyObservedList}), with no location permission declared in the report. All ${scan.summary.REVIEW} permissions are marked REVIEW because scan authenticity and runtime permission purposes are unverified. No Android device settings have been modified.`;
-
+  const groundedReplacement = `The static APK manifest report for ${appDisplayName} (${scan.package_name}) declares ${scan.decisions.length} permissions (including ${keyObservedList}), with no location permission declared in the report. All ${scan.summary.REVIEW} permissions are marked REVIEW because scan authenticity and runtime permission purposes are unverified. PrivacyGuard AI does not modify or enforce Android device permissions.`;
   return {
     ...rawResult,
     text: groundedReplacement,
@@ -282,7 +281,7 @@ export default function App() {
         `Decision Counts: ALLOW=${data.summary.ALLOW}, REVIEW=${data.summary.REVIEW}, DENY=${data.summary.DENY}`,
         `Complete Observed Permissions List (${allObservedPermissions.length} total):`,
         ...allObservedPermissions.map((perm) => `- ${perm}`),
-        `Write 3 concise, factual sentences summarizing only the observed permissions above, why they are marked REVIEW with unverified purpose, and that no Android device settings have been modified.`,
+        `Write 3 concise, factual sentences summarizing only the observed permissions above and why they require REVIEW. State that PrivacyGuard AI does not modify or enforce Android device permissions. Do not claim to have inspected or detected changes to device settings.`,
       ].join("\n");
 
       try {
@@ -1446,7 +1445,7 @@ export default function App() {
                             {row.resolutionMeta
                               ? row.resolutionMeta.policyPersisted
                                 ? "Persisted by Backend (No OS Change)"
-                                : "Session-Only UI State (Not Persisted)"
+                                : "Recorded in Backend Audit Log (No Permanent Preference)"
                               : `Mode: ${row.enforcement_mode} (OS Enforced: ${String(row.android_os_enforced)})`}
                           </div>
                         </td>

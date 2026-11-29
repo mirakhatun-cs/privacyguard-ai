@@ -167,8 +167,10 @@ export function buildAuditExportPayload(params: BuildAuditExportParams) {
           ? {
               action: row.resolutionMeta.action,
               persistence_scope: row.resolutionMeta.policyPersisted
-                ? "backend_persisted"
-                : "session_only_unpersisted",
+              ? "backend_persisted"
+              : row.resolutionMeta.backendStatus === "recorded"
+              ? "audit_only"
+              : "session_only_unpersisted",
               policy_persisted: row.resolutionMeta.policyPersisted,
               backend_status: row.resolutionMeta.backendStatus,
               audit_event_id: row.resolutionMeta.auditEventId,
